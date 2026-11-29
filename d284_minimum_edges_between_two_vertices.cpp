@@ -17,6 +17,7 @@ Constraints:
 0 ≤ adj[i][j], u, v < adj.size()
 u != v
 */
+// Understood the problem and solved using both the approaches, one is DFS and another is BFS.
 #include<iostream>
 #include <vector>
 #include <climits>
