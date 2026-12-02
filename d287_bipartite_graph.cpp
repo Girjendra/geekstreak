@@ -20,6 +20,7 @@ Constraints:
 2 ≤ adj.size() ≤ 5 * 104
 0 ≤ adj[i][j] < adj.size()
 */
+// Solved both the approaches by my own.
 #include<iostream>
 #include <vector>
 #include <queue>
