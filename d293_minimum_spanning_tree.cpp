@@ -21,7 +21,7 @@ Constraints:
 1 ≤ adj[i][j][1] ≤ 10^3
 adj[i][j].size() = 2
 */
-// TC : O((E + V) * log(V)) SC : O(E + V)
+// Not solved yet.
 #include<iostream>
 #include <vector>
 #include <queue>
@@ -34,7 +34,7 @@ using namespace std;
 
 
 
-
+// TC : O((E + V) * log(V)) SC : O(E + V)
 class Solution {
 public:
     int primMST(vector<vector<vector<int>>> &adj) {
