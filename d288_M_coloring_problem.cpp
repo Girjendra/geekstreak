@@ -21,7 +21,7 @@ adj.size() ≤ 10
 0 ≤ adj[i][j] < adj.size()
 1 ≤ m ≤ adj.size()
 */
-// Not solved yet
+// Solved using first approach by my own and understood the second approach from GFG article.
 #include<iostream>
 #include <vector>
 using namespace std;
@@ -43,6 +43,7 @@ public:
                     return false;
             }
         }
+
         return true;
     }
 
