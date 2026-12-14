@@ -17,9 +17,10 @@ Constraints:
 1 ≤ adj.size() ≤ 10^5
 0 ≤ adj[i][j] < adj.size()
 */
-// Not solved yet.
+// Solved both the approaches almost by myself.
 #include<iostream>
 #include <vector>
+#include <queue>
 using namespace std;
 
 
@@ -61,5 +62,57 @@ public:
         }
 
         return false;
+    }
+};
+
+
+
+
+
+
+
+
+// TC : O(V + E) SC : O(V)
+class Solution {
+public:
+    bool isCyclic(vector<vector<int>>& adj) {
+        int V = adj.size();
+        
+        // Array to store in-degree of each vertex
+        vector<int> inDegree(V, 0);
+
+        queue<int> q;
+
+        // Count of visited (processed) nodes
+        int visited = 0;
+
+        // Compute in-degrees of all vertices
+        for (int u = 0; u < V; u++)
+            for (int v : adj[u])
+                inDegree[v]++;
+
+        // Add all vertices with in-degree 0 to the queue
+        for (int u = 0; u < V; u++)
+            if (inDegree[u] == 0)
+                q.push(u);
+
+        // Perform BFS (Topological Sort)
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+
+            visited++;
+            // Reduce in-degree of neighbors
+            for (int v : adj[u]) {
+                inDegree[v]--;
+
+                if (inDegree[v] == 0)
+                    // Add to queue when in-degree becomes 0
+                    q.push(v);
+            }
+        }
+
+        // If visited nodes != total nodes, a cycle exists
+        return visited != V;
     }
 };
