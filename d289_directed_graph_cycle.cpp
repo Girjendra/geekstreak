@@ -73,6 +73,7 @@ public:
 
 
 // TC : O(V + E) SC : O(V)
+// This approach uses Kahn's algorithm that is derived by me.
 class Solution {
 public:
     bool isCyclic(vector<vector<int>>& adj) {
