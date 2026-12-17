@@ -29,6 +29,8 @@ Constraints:
 // Not solved yet.
 #include<iostream>
 #include <vector>
+#include <set>
+#include <stack>
 using namespace std;
 
 
@@ -51,21 +53,74 @@ public:
     vector<vector<int>> findAncestors(vector<vector<int>> &adj) {
         int n = adj.size();
 
-        vector<vector<int>> adjRev(n);
-        for (int u = 0; u < n; u++)
-            for (int v : adj[u])
-                adjRev[v].push_back(u);
-    
         vector<vector<int>> res(n);
         for (int i = 0; i < n; i++) {
             vector<bool> vis(n, false);
-            dfs(i, adjRev, vis);
+            dfs(i, adj, vis);
     
             for (int j = 0; j < n; j++)
                 if (vis[j] && i != j)
-                    res[i].push_back(j);
+                    res[j].push_back(i);
         }
     
+        return res;
+    }
+};
+
+
+
+
+
+
+
+
+
+
+// TC : O(V*(V + E)) SC : O(V^2 + E)
+class Solution {
+public:
+    void dfs(int u, vector<vector<int>>& adj, vector<bool>& vis, stack<int>& st) {
+        vis[u] = true;
+        for(int v : adj[u])
+            if(!vis[v])
+                dfs(v, adj, vis, st);
+
+        st.push(u);
+    }
+
+    vector<vector<int>> findAncestors(vector<vector<int>>& adj) {
+        int n = adj.size();
+
+        stack<int> st;
+        vector<bool> vis(n, false);
+
+        // Generate topological ordering.
+        for(int i = 0; i < n; i++)
+            if(!vis[i])
+                dfs(i, adj, vis, st);
+
+        vector<int> topo;
+        while(!st.empty()) {
+            topo.push_back(st.top());
+            st.pop();
+        }
+        
+        vector<set<int>> ancestors(n);
+        // Propagate ancestors in topological order.
+        for(int u : topo) {
+            for(int v : adj[u]) {
+                ancestors[v].insert(u);
+
+                for(int x : ancestors[u])
+                    ancestors[v].insert(x);
+            }
+        }
+
+        // Convert sets into sorted result vectors.
+        vector<vector<int>> res(n);
+        for(int i = 0; i < n; i++)
+            res[i] = vector<int>(ancestors[i].begin(), ancestors[i].end());
+
         return res;
     }
 };
