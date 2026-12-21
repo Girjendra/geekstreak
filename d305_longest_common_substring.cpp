@@ -20,6 +20,7 @@ Constraints:
 s1 consists only of English alphabets
 s2 consists only of English alphabets
 */
+// First approach solved by me on my own, and I took a little bit of help in the second. The rest was solved by me on my own. 
 #include<iostream>
 #include <unordered_map>
 #include <vector>
