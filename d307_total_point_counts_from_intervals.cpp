@@ -23,6 +23,7 @@ intervals[i].size() = 3
 0 ≤ l ≤ r ≤ n-1
 1 ≤ count ≤ 10^4
 */
+// Solved both the approaches by my own.
 #include<iostream>
 #include <vector>
 using namespace std;
