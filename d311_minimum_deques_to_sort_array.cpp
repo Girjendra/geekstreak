@@ -22,6 +22,7 @@ Constraints:
 0 ≤ arr[i] ≤ 10^9
 All elements of arr are distinct.
 */
+// Just understood the solutions.
 #include<iostream>
 #include <vector>
 #include <algorithm>
